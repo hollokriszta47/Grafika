@@ -23,7 +23,7 @@ namespace Szeminarium1_24_02_17_2
 
         private static uint program;
 
-        private static GlObject flamingo;
+        private static GlObject colladaObject;
 
         private static GlObject table;
 
@@ -243,7 +243,7 @@ namespace Szeminarium1_24_02_17_2
             SetViewerPosition();
             SetShininess();
 
-            DrawPulsingFlamingo();
+            DrawPulsingColladaObject();
 
             DrawRevolvingCube();
 
@@ -327,16 +327,14 @@ namespace Szeminarium1_24_02_17_2
             Gl.BindVertexArray(0);
         }
 
-        private static unsafe void DrawPulsingFlamingo()
+        private static unsafe void DrawPulsingColladaObject()
         {
             // set material uniform to rubber
 
-            var scale = Matrix4X4.CreateScale(0.05f * (float)cubeArrangementModel.CenterCubeScale);
-            var rotation = Matrix4X4.CreateRotationX(-(float)Math.PI / 2f);
-            var modelMatrixForCenterCube = scale * rotation;
+            var modelMatrixForCenterCube = Matrix4X4.CreateScale(0.03f);
             SetModelMatrix(modelMatrixForCenterCube);
-            Gl.BindVertexArray(flamingo.Vao);
-            Gl.DrawElements(GLEnum.Triangles, flamingo.IndexArrayLength, GLEnum.UnsignedInt, null);
+            Gl.BindVertexArray(colladaObject.Vao);
+            Gl.DrawElements(GLEnum.Triangles, colladaObject.IndexArrayLength, GLEnum.UnsignedInt, null);
             Gl.BindVertexArray(0);
 
             var modelMatrixForTable = Matrix4X4.CreateScale(1f, 1f, 1f);
@@ -385,10 +383,10 @@ namespace Szeminarium1_24_02_17_2
             float[] face5Color = [0.0f, 1.0f, 1.0f, 1.0f];
             float[] face6Color = [1.0f, 1.0f, 0.0f, 1.0f];
 
-            float[] flamingoColor = [1.0f, 0.4f, 0.6f, 1.0f];
+            float[] colladaColor = [0.9f, 0.5f, 0.7f, 1.0f];
 
 
-            flamingo = ObjResourceReader.CreateObjectWithColor(Gl, flamingoColor, "American_flamingo.obj");
+            colladaObject = ColladaResourceReader.CreateObjectWithColor(Gl, colladaColor, "cube.dae");
 
             //flamingo = ObjResourceReader.CreateObjectWithColor(Gl, face1Color, "teapot.obj");
             float[] tableColor = [System.Drawing.Color.Azure.R/256f,
@@ -404,7 +402,7 @@ namespace Szeminarium1_24_02_17_2
 
         private static void Window_Closing()
         {
-            flamingo.ReleaseGlObject();
+            colladaObject.ReleaseGlObject();
             glCubeRotating.ReleaseGlObject();
         }
 

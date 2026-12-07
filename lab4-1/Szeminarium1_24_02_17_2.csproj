@@ -10,11 +10,13 @@
 
   <ItemGroup>
     <None Remove="Resources\American_flamingo.obj" />
+    <None Remove="Resources\cube.dae" />
     <None Remove="Resources\teapot.obj" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\American_flamingo.obj" />
+    <EmbeddedResource Include="Resources\cube.dae" />
     <EmbeddedResource Include="Resources\teapot.obj" />
   </ItemGroup>
 
